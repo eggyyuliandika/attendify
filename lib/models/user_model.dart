@@ -11,13 +11,6 @@ class UserModel {
     required this.role,
   });
 
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'gender': gender,
-    'role': role,
-  };
-
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
       id: json['id'],
@@ -26,4 +19,14 @@ class UserModel {
       role: json['role'],
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "name": name,
+      "gender": gender,
+      "role": role,
+    };
+  }
 }
+

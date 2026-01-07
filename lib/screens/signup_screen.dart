@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
+import '../services/api_service.dart';
 import 'signup_success_screen.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -15,8 +16,9 @@ class _SignupScreenState extends State<SignupScreen> {
 
   String gender = '';
   String role = 'Staff';
+  bool isLoading = false;
 
-  void submit() {
+  Future<void> submit() async {
     if (idController.text.isEmpty ||
         nameController.text.isEmpty ||
         gender.isEmpty) {
@@ -29,6 +31,8 @@ class _SignupScreenState extends State<SignupScreen> {
       return;
     }
 
+    setState(() => isLoading = true);
+
     final user = UserModel(
       id: idController.text,
       name: nameController.text,
@@ -36,12 +40,42 @@ class _SignupScreenState extends State<SignupScreen> {
       role: role,
     );
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => SignupSuccessScreen(user: user),
+    try {
+      final result = await ApiService.signup(user);
+
+      if (result != null) {
+        if (!mounted) return;
+
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => SignupSuccessScreen(user: result),
+          ),
+        );
+      } else {
+        showError("Signup gagal, silakan coba lagi");
+      }
+    } catch (e) {
+      showError("Terjadi kesalahan koneksi");
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
+  }
+
+  void showError(String message) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        content: Text(message),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    idController.dispose();
+    nameController.dispose();
+    super.dispose();
   }
 
   @override
@@ -101,10 +135,18 @@ class _SignupScreenState extends State<SignupScreen> {
                   DropdownButtonFormField(
                     value: role,
                     items: const [
-                      DropdownMenuItem(value: 'Staff', child: Text('Staff')),
-                      DropdownMenuItem(value: 'Admin', child: Text('Admin')),
                       DropdownMenuItem(
-                          value: 'Manager', child: Text('Manager')),
+                        value: 'Staff',
+                        child: Text('Staff'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Admin',
+                        child: Text('Admin'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Manager',
+                        child: Text('Manager'),
+                      ),
                     ],
                     onChanged: (v) => setState(() => role = v!),
                     decoration: const InputDecoration(labelText: "Bidang"),
@@ -119,8 +161,17 @@ class _SignupScreenState extends State<SignupScreen> {
                           borderRadius: BorderRadius.circular(30),
                         ),
                       ),
-                      onPressed: submit,
-                      child: const Text("Submit"),
+                      onPressed: isLoading ? null : submit,
+                      child: isLoading
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Text("Submit"),
                     ),
                   ),
                 ],
@@ -132,4 +183,5 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 }
+
 
