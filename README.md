@@ -1,18 +1,4 @@
 
 # attendify
-
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
->>>>>>> 8c395db (First commit)
+Link Diagram UML: https://docs.google.com/document/d/11ijZ1rkfkNrroakXsClTiTnoXh3xqYlFIDDs3pfNCBI/edit?usp=sharing
+Link Figma: https://www.figma.com/design/wGLtSBFZ1EgxUHMrchnIbY/Attendify?node-id=0-1&t=Y9P65nH3smQVkLOp-1
