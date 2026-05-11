@@ -3,10 +3,8 @@ import 'package:http/http.dart' as http;
 import '../models/user_model.dart';
 
 class ApiService {
-  /// ⚠️ SESUAIKAN DENGAN IP LAPTOP
-  static const String baseUrl = "http://192.168.1.4:3000";
+  static const String baseUrl = "http://192.168.1.8:3000";
 
-  /// ================= SIGN UP =================
   static Future<UserModel?> signup(UserModel user) async {
     try {
       final response = await http.post(
@@ -31,7 +29,6 @@ class ApiService {
     return null;
   }
 
-  /// ================= GET LAST USER =================
   static Future<UserModel?> getLastUser() async {
     try {
       final response = await http.get(
@@ -54,7 +51,6 @@ class ApiService {
     return null;
   }
 
-  /// ================= SUBMIT ATTENDANCE =================
   static Future<bool> submitAttendance({
     required String userId,
     required String location,
@@ -87,7 +83,6 @@ class ApiService {
     return false;
   }
 
-  /// ================= GET ALL ATTENDANCES =================
   static Future<List<dynamic>> getAttendances() async {
     try {
       final response = await http.get(
@@ -110,7 +105,6 @@ class ApiService {
     return [];
   }
 
-  /// ================= GET ATTENDANCE BY USER =================
   static Future<List<dynamic>> getAttendanceByUser(String userId) async {
     try {
       final response = await http.get(

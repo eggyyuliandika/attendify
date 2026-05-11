@@ -118,14 +118,18 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      Radio(
+                      Radio<String>(
+                        key: Key('radioLakiLaki'),
                         value: 'Laki-laki',
+                        // ignore: deprecated_member_use
                         groupValue: gender,
                         onChanged: (v) => setState(() => gender = v!),
                       ),
                       const Text('Laki-laki'),
-                      Radio(
+                      Radio<String>(
+                        key: Key('radioPerempuan'),
                         value: 'Perempuan',
+                        // ignore: deprecated_member_use
                         groupValue: gender,
                         onChanged: (v) => setState(() => gender = v!),
                       ),
@@ -136,14 +140,17 @@ class _SignupScreenState extends State<SignupScreen> {
                     value: role,
                     items: const [
                       DropdownMenuItem(
+                        key: Key('ddStaff'),
                         value: 'Staff',
                         child: Text('Staff'),
                       ),
                       DropdownMenuItem(
+                        key: Key('ddAdmin'),
                         value: 'Admin',
                         child: Text('Admin'),
                       ),
                       DropdownMenuItem(
+                        key: Key('ddManager'),
                         value: 'Manager',
                         child: Text('Manager'),
                       ),
@@ -183,5 +190,3 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 }
-
-

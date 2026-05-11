@@ -7,19 +7,16 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-// ================= STORAGE (MEMORY) =================
 let users = [];
 let attendances = [];
 
-// ================= TEST =================
 app.get("/", (req, res) => {
   res.json({ message: "Backend is running 🚀" });
 });
 
-// ================= SIGNUP =================
 app.post("/signup", (req, res) => {
   const { id, name, gender, role } = req.body;
-
+  console.log("BODY:", req.body);
   if (!id || !name || !gender || !role) {
     return res.status(400).json({
       success: false,
@@ -36,7 +33,6 @@ app.post("/signup", (req, res) => {
   });
 });
 
-// ================= GET LAST USER =================
 app.get("/user", (req, res) => {
   if (users.length === 0) {
     return res.status(404).json({
@@ -51,13 +47,11 @@ app.get("/user", (req, res) => {
   });
 });
 
-// ================= ATTENDANCE =================
 app.post("/attendance", (req, res) => {
   console.log("🔥 ATTENDANCE HIT");
   console.log("BODY:", req.body);
 
   const { id, location, latitude, longitude, time } = req.body;
-
 
   if (!id || !location) {
     return res.status(400).json({
@@ -82,7 +76,6 @@ app.post("/attendance", (req, res) => {
   });
 });
 
-// ================= GET ALL ATTENDANCES =================
 app.get("/attendance", (req, res) => {
   res.json({
     success: true,
@@ -91,7 +84,6 @@ app.get("/attendance", (req, res) => {
   });
 });
 
-// ================= GET ATTENDANCE BY USER =================
 app.get("/attendance/:id", (req, res) => {
   const { id } = req.params;
 
@@ -107,4 +99,3 @@ app.get("/attendance/:id", (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
-

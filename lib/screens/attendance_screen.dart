@@ -34,8 +34,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   double? currentLng;
 
   //-8.689476120417666, 115.23775760000001
-  final double targetLat = -8.689476120417666;
-  final double targetLng = 115.23775760000001;
+  final double targetLat = -8.559408;
+  final double targetLng = 115.214320;
   final double radiusMeter = 100;
 
   @override
@@ -259,6 +259,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           IconButton(
+                            key: Key('cameraButton'),
                             icon: const Icon(Icons.camera_alt, size: 32),
                             onPressed: takePhoto,
                           ),
@@ -271,6 +272,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       ),
                     const SizedBox(height: 12),
                     ElevatedButton.icon(
+                      key: Key('setLocationButton'),
                       onPressed: isLoadingLocation ? null : setLocation,
                       icon: const Icon(Icons.location_on),
                       label: Text(
@@ -290,6 +292,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     ),
                     const SizedBox(height: 20),
                     SizedBox(
+                      key: Key('submitAttendanceButton'),
                       width: double.infinity,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
